@@ -42,11 +42,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1793679214,
-        "narHash": "sha256-g7gOhVsG2p+j5hPr4DIzUlcY8GthEHmmZeVUhSooelY=",
+        "lastModified": 1794986862,
+        "narHash": "sha256-lo4PVfViErCDgAV4KWLGcG1KMDPEc2zaEWh9I22p6Ec=",
         "owner": "x12w",
         "repo": "codex-app-nix",
-        "rev": "ae2a041d1db9a48ea37c0a9d57db42a0c7f6f35e",
+        "rev": "8c452f8c7b1313f6a14e7f6b65eaa94930a0058a",
         "type": "github"
       },
       "original": {

@@ -47,6 +47,7 @@
     karousel
     kwin4-effect-geometry-change
     kdePackages.qttools
+    kdePackages.kcalc
     psmisc
     unrar
 

@@ -9,15 +9,11 @@
     inputs.nix-cachyos-kernel.overlays.pinned
 
     (final: prev: {
-      # typescript-language-server 6.0.2 的 pnpm 依赖哈希不匹配；上游修复后移除。
-      typescript-language-server = prev.typescript-language-server.overrideAttrs (old: {
-        pnpmDeps = old.pnpmDeps.overrideAttrs {
-          outputHash = "sha256-xR/EF60lVBsITKgH7wCM2wHM46PFQevD51KfCENSUH4=";
-        };
+      # nixpkgs 的 Cargo hook 要求链接系统 SQLite，3.16.5 的包定义漏了这个依赖。
+      cc-switch = prev.cc-switch.overrideAttrs (old: {
+        buildInputs = old.buildInputs ++ final.lib.optional (old.version == "3.16.5") final.sqlite;
       });
-    })
 
-    (final: prev: {
       kdePackages = prev.kdePackages.overrideScope (
         kfinal: kprev: {
           kde-gtk-config = kprev.kde-gtk-config.overrideAttrs (old: {

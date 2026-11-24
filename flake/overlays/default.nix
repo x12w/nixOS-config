@@ -37,9 +37,14 @@
       baidunetdisk = inputs.baidunetdisk.packages.x86_64-linux.default;
     })
 
-    # codex-app
+    # The pinned Codex package omits the device-key module's direct dependencies.
     (final: prev: {
-      codex-app = inputs.codex-app.packages.x86_64-linux.default;
+      codex-app = inputs.codex-app.packages.x86_64-linux.default.overrideAttrs (old: {
+        buildInputs = old.buildInputs ++ final.lib.subtractLists old.buildInputs [
+          final.openssl
+          final.tpm2-tss
+        ];
+      });
     })
 
     # DeepSeek Harness desktop, maintained in its standalone fork.

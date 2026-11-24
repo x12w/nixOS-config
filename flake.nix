@@ -54,7 +54,10 @@
 
     sops-nix.url = "github:Mic92/sops-nix";
 
-    codex-app.url = "github:x12w/codex-app-nix/main";
+    codex-app = {
+      url = "github:x12w/codex-app-nix/main";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     deepseek-harness = {
       url = "github:x12w/deepseek-harness-nix/codex/nix-packaging";

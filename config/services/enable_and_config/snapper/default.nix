@@ -1,7 +1,7 @@
 {
   services.snapper = {
     snapshotInterval = "hourly";
-    cleanupInterval = "daily";
+    cleanupInterval = "1h";
 
     configs = {
       root = {

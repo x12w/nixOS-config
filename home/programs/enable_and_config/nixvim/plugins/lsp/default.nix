@@ -3,6 +3,10 @@
 {
   plugins.lsp = {
     enable = true;
+    keymaps.lspBuf = {
+      gd = "definition";
+      K = "hover";
+    };
     servers = {
       nil_ls.enable = true;
       rust_analyzer = {

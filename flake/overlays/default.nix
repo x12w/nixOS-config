@@ -54,14 +54,12 @@
 
     # Coremail Ubuntu beta client
     (final: prev: {
-      # Use XWayland and the NixOS trust store until these runtime fixes
-      # are included in the pinned remote flake.
+      # Use the system trust store for local and updated CA certificates.
       coremail =
         inputs.coremail.packages.${final.stdenv.hostPlatform.system}.default.overrideAttrs
           (old: {
             postFixup = (old.postFixup or "") + ''
               wrapProgram "$out/bin/coremail" \
-                --set GDK_BACKEND x11 \
                 --set-default SSL_CERT_FILE /etc/ssl/certs/ca-certificates.crt
             '';
           });

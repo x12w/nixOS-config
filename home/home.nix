@@ -4,7 +4,6 @@
   imports = [
     ./programs/enable_only
     ./programs/enable_and_config
-    ./programs/autostart
 
     ./theme/catppuccin
     ./theme/layan
@@ -12,8 +11,6 @@
 
     ./dotfile
     ./dotdesktop
-
-    ./scripts/clear_conflict
   ];
 
   # 注意：用户名和 homeDirectory 必须正确

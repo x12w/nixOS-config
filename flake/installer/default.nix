@@ -22,6 +22,10 @@
     (
       { lib, pkgs, ... }:
       {
+        # 安装介质需要 ZFS。nixpkgs 的 LTS 内核与镜像内的 ZFS 模块兼容。
+        boot.kernelPackages = lib.mkForce pkgs.linuxPackages;
+        boot.zfs.forceImportRoot = false;
+
         # 允许非自由软件
         nixpkgs.config.allowUnfree = true;
 

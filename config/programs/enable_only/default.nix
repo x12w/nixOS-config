@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }:
+{ pkgs, ... }:
 
 {
   environment.systemPackages = with pkgs; [
@@ -33,7 +33,7 @@
     plasma-panel-colorizer
     quota # 磁盘配额监视器依赖
     fontconfig
-    inputs.ghostty.packages.${pkgs.stdenv.hostPlatform.system}.default
+    ghostty
     ueberzugpp
     fd
     _7zz

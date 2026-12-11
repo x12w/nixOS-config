@@ -55,7 +55,7 @@ let
 
     installPhase = ''
       mkdir -p $out/share/themes
-      bash install.sh -d $out/share/themes -n Layan-Dark -c dark -s standard
+      bash install.sh -d $out/share/themes -n Layan -c dark -s standard
     '';
   };
 in

@@ -7,26 +7,25 @@
       mode = "n";
       key = "<leader>e";
       action = "<cmd>Neotree toggle<CR>";
+      options.desc = "切换文件树";
     }
     {
       mode = "n";
-      key = "<leader>f";
+      key = "<leader>fe";
       action = "<cmd>Neotree reveal<CR>";
+      options.desc = "在文件树中定位当前文件";
     }
     {
       mode = "n";
       key = "<leader>ff";
       action = "<cmd>Telescope find_files<CR>";
+      options.desc = "查找文件";
     }
     {
       mode = "n";
-      key = "gd";
-      action = "lua vim.lsp.buf.definition()";
-    }
-    {
-      mode = "n";
-      key = "K";
-      action = "lua vim.lsp.buf.hover()";
+      key = "<leader>fg";
+      action = "<cmd>Telescope live_grep<CR>";
+      options.desc = "搜索项目文本";
     }
 
     {
@@ -48,13 +47,6 @@
       key = "<leader>x";
       action = "<cmd>Bdelete<CR>";
       options.desc = "关闭当前标签页";
-    }
-    {
-      mode = "n";
-      key = "<leader>w";
-      # 调用插件的开关函数
-      action = "<cmd>lua require('codewindow').toggle_minimap()<CR>";
-      options.desc = "切换小地图显示/隐藏";
     }
     {
       mode = "n";

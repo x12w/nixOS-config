@@ -4,6 +4,7 @@
   imports = [
     ../../config/configuration.nix
     ../../config/hardware-configuration.nix
+    ./kde
 
     inputs.daeuniverse.nixosModules.dae
     inputs.daeuniverse.nixosModules.daed

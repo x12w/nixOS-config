@@ -22,6 +22,7 @@
       gnumake
       ninja
       pkg-config
+      ripgrep
     ];
 
     # --- 全局基础设置 (vim.opt) ---
@@ -42,7 +43,7 @@
       virtual_text = true;
       # 在错误位置显示波浪线/高亮
       underline = true;
-      # 更新频率（配合上面的 updatetime）
+      # 退出插入模式后再刷新诊断
       update_in_insert = false;
       # 配置错误图标
       severity_sort = true;

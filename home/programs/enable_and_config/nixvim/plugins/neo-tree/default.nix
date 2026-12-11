@@ -6,20 +6,20 @@
       enable_git_status = true;
       enable_diagnostics = true;
       close_if_last_window = true;
-      sync_root_with_cwd = true;
 
       window = {
         width = 30;
         position = "left";
 
-        mapping = {
-          "v" = "openvsplit";
+        mappings = {
+          "v" = "open_vsplit";
           "s" = "open_split";
           "t" = "open_tabnew";
         };
       };
 
       filesystem = {
+        bind_to_cwd = true;
         follow_current_file = {
           enabled = true;
         };

@@ -7,18 +7,23 @@
   ];
 
   extraConfigLua = ''
-    -- flatten 配置
+    -- 单独的编辑标签允许 Git 用 :wq 结束提交说明，同时保留原编辑会话。
+    local terminals = require("toggleterm.terminal")
     require("flatten").setup({
-      window = {
-        -- "alternate" 表示在主编辑区打开，而不是在窄小的终端里
-        open_strategy = "alternate",
-      },
+      window = { open = "tab" },
       hooks = {
-        -- 这是一个高级技巧：写完 commit 自动跳回终端
-        post_open = function(bufnr, winnr, ft, is_blocking)
-          if is_blocking then
-            vim.api.nvim_set_current_win(winnr)
-          end
+        guest_data = function() return {} end,
+        pre_open = function(ctx)
+          if ctx.data then ctx.data.terminal = terminals.get_focused_id() end
+        end,
+        block_end = function(ctx)
+          local id = ctx.data and ctx.data.terminal
+          if not id then return end
+          vim.schedule(function()
+            local term = terminals.get(id, true)
+            if not term then return end
+            if term:is_open() then term:focus() else term:open() end
+          end)
         end,
       }
     })

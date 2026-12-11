@@ -1,0 +1,19 @@
+--- a/lua/neominimap/window/split/internal.lua
++++ b/lua/neominimap/window/split/internal.lua
+@@ -187,6 +187,6 @@
+     end
+     local ok, _ = pcall(require("neominimap.util").noautocmd(api.nvim_win_close), mwinid, true)
+-    if not ok then
+-        vim.cmd("noau qa!")
++    if not ok and api.nvim_get_current_win() == mwinid then
++        vim.cmd("confirm quit")
+     end
+     logger.log.trace("Minimap window %d closed", mwinid)
+@@ -355,4 +355,7 @@
+         return false
+     end
++    if api.nvim_get_current_win() == mwinid then
++        return false
++    end
+     require("neominimap.window.util").sync_to_source(swinid, mwinid)
+     logger.log.trace("Cursor line reset")

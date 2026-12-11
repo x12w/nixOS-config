@@ -7,6 +7,8 @@
     ./autotag
     ./autopairs
     ./conform
+    ./git
+    ./minimap
     ./neo-tree
     ./toggleterm
     ./treesitter

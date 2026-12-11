@@ -2,7 +2,17 @@
 
 > 记录驱动/内核升级后遇到的构建失败及对应修复，便于日后 Debug 后回溯修改。
 
-## 最近一次修复：kernel 7.2.0 编译失败（gpio const API 变更）
+## 2026-12-07 移除 GPIO 编译补丁
+
+主机使用 CachyOS `7.3.5-cachyos-lto` 和 NVIDIA `615.78.08`。原始驱动源码已编出 `nvidia`、`nvidia-drm`、`nvidia-modeset`、`nvidia-uvm` 和 `nvidia-peermem`，五个模块的 `vermagic` 均匹配该内核。配置直接选用 `config.boot.kernelPackages.nvidiaPackages.latest` 的开放模块。Mesa 由 NixOS 图形模块提供。
+
+驱动或内核升级后，可单独构建主机选用的模块进行验证。
+
+```bash
+nix build --no-link .#nixosConfigurations.x12w-nix.config.hardware.nvidia.package.open
+```
+
+## NVIDIA 610.57.04 与 Linux 7.2.0 的历史记录
 
 ### 现象
 
@@ -21,11 +31,10 @@ parameter of type 'struct gpio_device *' discards qualifiers
 
 - 运行组合：`7.1.6-cachyos-lto` + nvidia-open `610.43.03`（正常）。
 - 升级后组合：内核 **`7.2.0-cachyos-bore-lto`** + nvidia-open **`610.57.04`**（失败）。
-- 内核 7.2.0 将 `gpio_device_get_chip()` 参数改为 `const struct gpio_device *`，
-  而 NVIDIA 610.57.04 的 `nv-linux.h` 内 `__to_hwgpio()` 仍以非 const 指针调用，
-  clang 在 `-Werror` 下将该警告当作错误，模块编译失败。
+- NVIDIA 610.57.04 的 GPIO 兼容代码将 `const struct gpio_device *` 传给接受
+  `struct gpio_device *` 的接口。Clang 将丢弃 `const` 限定符的警告当作错误，模块编译失败。
 
-### 修复（`default.nix` 中 `hardware.nvidia.package`）
+### 当时使用的临时补丁
 
 参照 Gentoo [nvidia-drivers-610.57.04 补丁][gentoo] 的做法，为 open 内核模块
 追加 `-Wno-error=incompatible-pointer-types-discards-qualifiers`，把该警告从
@@ -54,19 +63,8 @@ nvidiaPkgs.latest
    必须 `latest // { open = ... }` 替换。
 2. **Kbuild 里已有 `-Wno-error`**（`kernel-open/Kbuild`），sed 把它扩为
    `-Wno-error=incompatible-pointer-types-discards-qualifiers` 即可命中。
-3. **cachyos-kernel flake 内置的补丁不生效**：它加在 `linuxPackages-cachyos-*`
-   的 `latest.open` 上，而本配置用 `pkgs.linuxPackagesFor cachyos-kernel`
-   组装，nvidia 包从主 nixpkgs 继承，**不经过 cachyos 的 override**。
-   且其做法（去掉 `__to_hwgpio` 参数 `const`）方向有误——`nv-linux.h:1772`
-   调用方传入的是非 const 指针，去掉 const 会在别处产生新的 const 丢弃错误，
-   故未采用。
-
-### 何时可以移除
-
-NVIDIA 后续驱动（≥ 610.58 或更新分支）在源码层面适配 `const` 后，
-可删除上述 `package` override 恢复 `package = config.boot.kernelPackages.nvidiaPackages.latest;`。
-验证方式：`nix build .#nixosConfigurations.x12w-nix.config.hardware.nvidia.package.open`
-构建通过且无此报错即可。
+3. 当时主机通过 `pkgs.linuxPackagesFor cachyos-kernel` 组装内核包集，NVIDIA
+   驱动来自主 nixpkgs，因此临时补丁加在该包集的 `nvidiaPackages.latest.open` 上。
 
 ### 上游参考
 

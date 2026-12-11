@@ -42,6 +42,9 @@
     inputs.catppuccin.nixosModules.catppuccin
 
     inputs.easyconnect.nixosModules.default
+    inputs.nekoims.nixosModules.default
 
   ];
+  programs.nekoims.enable = true;
+  environment.variables.NEKOIMS_SOCKS_PORT = "2081";
 }

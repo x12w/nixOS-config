@@ -374,6 +374,26 @@
         "type": "github"
       }
     },
+    "nekoims": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796977248,
+        "narHash": "sha256-EiFUCnVbzOn4Bebj2PS5K+apEb1ju4WGR0uoBxUoBHg=",
+        "owner": "x12w",
+        "repo": "NekoIMS-nix",
+        "rev": "fabf993dbfc7f1d36481ba3f058cf26b48025845",
+        "type": "github"
+      },
+      "original": {
+        "owner": "x12w",
+        "repo": "NekoIMS-nix",
+        "type": "github"
+      }
+    },
     "niri": {
       "inputs": {
         "niri-stable": "niri-stable",
@@ -735,6 +755,7 @@
         "glass": "glass",
         "home-manager": "home-manager",
         "kwin-effects-glass": "kwin-effects-glass",
+        "nekoims": "nekoims",
         "niri": "niri",
         "nix-cachyos-kernel": "nix-cachyos-kernel",
         "nix-flatpak": "nix-flatpak",

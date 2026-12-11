@@ -69,6 +69,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nekoims = {
+      url = "github:x12w/NekoIMS-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     coremail.url = "github:x12w/SCUT-coremail-nix";
   };
 

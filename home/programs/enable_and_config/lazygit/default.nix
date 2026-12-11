@@ -3,6 +3,9 @@
     enable = true;
 
     settings = {
+      # Ghostty 用 Ctrl+Enter 切换全屏，Zellij 用 Ctrl+S 进入滚动模式。
+      keybinding.universal.confirmInEditor = "<f2>";
+
       git = {
         overrideGpg = true;
       };

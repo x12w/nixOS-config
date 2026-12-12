@@ -44,11 +44,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794986862,
-        "narHash": "sha256-lo4PVfViErCDgAV4KWLGcG1KMDPEc2zaEWh9I22p6Ec=",
+        "lastModified": 1797058453,
+        "narHash": "sha256-0ErtsTHi58oZPx/Ndk2IgHUHS56a8XRxRZwWIhZXu9s=",
         "owner": "x12w",
         "repo": "codex-app-nix",
-        "rev": "8c452f8c7b1313f6a14e7f6b65eaa94930a0058a",
+        "rev": "21de981b9d1842d7322bcce19ee4bddf760093e4",
         "type": "github"
       },
       "original": {

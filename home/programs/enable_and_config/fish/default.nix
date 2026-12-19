@@ -167,7 +167,9 @@
 
       proxy-switch = {
         description = "切换代理模式: proxy-switch [on|global|off|restore|status] [IP]";
-        body = builtins.readFile ./proxy-switch.fish;
+        body = ''
+          set -l gateway_command ${pkgs.python3}/bin/python3 ${./proxy-gateway.py}
+        '' + builtins.readFile ./proxy-switch.fish;
       };
 
       proxy-vm = {

@@ -14,11 +14,23 @@ proxy-switch global 192.168.8.31     # 显式指定软路由
 proxy-switch status
 proxy-switch restore                # 恢复进入全局模式前的网络状态
 proxy-switch on                     # 退出全局模式，使用原有软路由分流
+proxy-switch on 192.168.8.31        # 指定直连网段内的软路由
+proxy-switch 192.168.8.31           # 同上，保留原来的简写
 proxy-switch off                    # 退出全局模式，切回 192.168.8.1 网关
+proxy-switch                        # 分流和直连之间切换，全局模式下等同于 restore
 ```
 
 `on/off` 保留原有的网关和 DNS 切换行为；无参数时仍切换这两种模式。
 在全局模式下，无参数等同于 `restore`，不会擅自切换进入前的网关。
+
+`on` 和 `off` 通过 NetworkManager 临时修改目标网关所在的连接，并将修改应用到
+当前网卡。网线断开后，只要同一连接重新激活并拿到地址，NetworkManager 就会
+自动恢复所选的 IPv4 默认网关和 DNS。关闭终端不影响重连。电脑重启后仍按原来的
+网络配置启动，想继续分流时执行 `proxy-switch on`。切换不会写入磁盘上的连接配置。
+
+第一次从旧版切换时，如果发现旧脚本写入的单行 `/etc/resolv.conf`，会通过
+`resolvconf -u` 将 DNS 文件交还给系统管理。这一步可能提示管理员认证。此后
+日常切换只需要当前用户具有 NetworkManager 的连接管理权限。
 
 `global` 通过已验证主机密钥的免密 SSH，只读获取 PassWall 当前运行的
 `/tmp/etc/passwall/acl/default/TCP_UDP_SOCKS_DNS.json`，沿用其默认节点。

@@ -89,9 +89,8 @@ switch "$MODE"
         else
             set TARGET_IP "$ROUTER_IP"
         end
-        sudo ip route replace default via "$TARGET_IP"; or return 1
-        printf 'nameserver %s\n' "$TARGET_IP" | sudo tee /etc/resolv.conf > /dev/null
-        or return 1
+        # 连接配置保留到本次启动结束。有线重新获得租约时由 NetworkManager 重放。
+        $gateway_command "$TARGET_IP"; or return 1
         if test "$MODE" = on
             echo "已切换至软路由分流模式（网关/DNS $TARGET_IP）"
         else
@@ -109,7 +108,10 @@ switch "$MODE"
         else
             set -l current_gw (ip -4 route show default | awk '{print $3}' | head -n 1)
             set -l dns (awk '/^nameserver/ {print $2; exit}' /etc/resolv.conf)
-            if test "$current_gw" = "$ROUTER_IP"
+            if test -z "$current_gw"
+                echo '当前没有可用的 IPv4 默认网关'
+                return 1
+            else if test "$current_gw" = "$ROUTER_IP"
                 echo "直连网关模式 | 网关 $current_gw | DNS $dns"
             else
                 echo "软路由分流模式 | 网关 $current_gw | DNS $dns"
